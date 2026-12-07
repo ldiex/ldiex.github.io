@@ -193,6 +193,7 @@ const experiences = [
   {
     id: 'dreamx',
     category: 'industry',
+    logo: 'images/logos/alibaba.svg',
     organization: 'DreamX Team, AMAP, Alibaba Group',
     date: '2026.11 - Present',
     direction: 'Video World Model'
@@ -200,7 +201,8 @@ const experiences = [
   {
     id: 'kling',
     category: 'industry',
-    logo: 'images/logos/kling.png',
+    logo: 'images/logos/kling.svg',
+    logoClass: 'bio-logo--kling',
     organization: 'KlingAI Research',
     role: '',
     date: '2026.03 - 2026.10',
@@ -210,7 +212,7 @@ const experiences = [
   {
     id: 'tencent',
     category: 'industry',
-    logo: 'images/logos/tencent.png',
+    logo: 'images/logos/wechat.svg',
     organization: 'WeChat, Tencent Inc.',
     role: '',
     date: '2025.08 - 2026.03',
@@ -221,6 +223,7 @@ const experiences = [
     id: 'nju',
     category: 'academia',
     logo: 'images/logos/nju.svg',
+    logoClass: 'bio-logo--nju',
     organization: 'PRLab@Nanjing University',
     role: '',
     date: '2025.03 - 2026.03',
@@ -229,7 +232,7 @@ const experiences = [
   {
     id: 'ntu',
     category: 'academia',
-    logo: 'images/logos/ntu.png',
+    logo: 'images/logos/ntu.svg',
     organization: 'MMLab@Nanyang Technological University',
     role: '',
     date: '2024.11 - 2025.03',
@@ -240,6 +243,8 @@ const experiences = [
 const education = [
   {
     id: 'hkust',
+    logo: 'images/logos/hkust.svg',
+    logoClass: 'bio-logo--hkust',
     school: 'The Hong Kong University of Science and Technology (HKUST)',
     date: '2027 - 2031 (Expected)',
     degree: 'Ph.D. in Electrical and Computer Engineering',
@@ -248,6 +253,7 @@ const education = [
   },
   {
     id: 'ucas',
+    logo: 'images/logos/ucas.svg',
     school: 'University of Chinese Academy of Sciences (UCAS)',
     date: '2023 - 2027 (Expected)',
     degree: 'B.E. in Artificial Intelligence',

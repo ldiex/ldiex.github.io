@@ -52,6 +52,31 @@ section {
   margin-bottom: 0;
 }
 
+.bio-brand {
+  white-space: nowrap;
+}
+
+.bio-logo {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 4px;
+  vertical-align: -0.17em;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .bio-logo--hkust {
+  filter: brightness(2.4) saturate(0.8);
+}
+
+[data-theme="dark"] .bio-logo--kling {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .bio-logo--nju {
+  filter: brightness(2.0) saturate(1.1);
+}
+
 .profile-image {
   width: 180px;
   height: auto;

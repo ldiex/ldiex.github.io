@@ -66,6 +66,12 @@ function renderPublications() {
   });
 }
 
+function renderLogoHTML(item) {
+  if (!item.logo) return '';
+  const classes = ['bio-logo', 'card-logo', item.logoClass].filter(Boolean).join(' ');
+  return `<img src="${item.logo}" alt="" class="${classes}" aria-hidden="true">`;
+}
+
 function renderEducation() {
   const container = document.getElementById('education-container');
 
@@ -76,7 +82,7 @@ function renderEducation() {
     card.innerHTML = `
       <div class="card-content">
         <div class="exp-header">
-          <h3>${edu.school}</h3>
+          <h3>${renderLogoHTML(edu)}${edu.school}</h3>
           <span class="exp-date">${edu.date}</span>
         </div>
         <div class="exp-role">${edu.degree}</div>
@@ -99,7 +105,7 @@ function renderExperience() {
     card.innerHTML = `
       <div class="card-content">
         <div class="exp-header">
-          <h3>${exp.organization}</h3>
+          <h3>${renderLogoHTML(exp)}${exp.organization}</h3>
           <span class="exp-date">${exp.date}</span>
         </div>
         <div class="text-secondary-sm">
