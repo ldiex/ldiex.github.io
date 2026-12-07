@@ -50,12 +50,21 @@
     gap: 4px;
   }
 
+  .top-nav {
+    padding-top: 10px;
+  }
+
+  .top-nav::before {
+    height: 76px;
+  }
+
   .nav-inner {
-    padding: 0 16px;
+    padding: 0 12px;
+    gap: 10px;
   }
 
   .nav-link {
-    padding: 6px 10px;
-    font-size: 14px;
+    padding: 0 10px;
+    font-size: 13.5px;
   }
 }

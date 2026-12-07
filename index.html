@@ -23,13 +23,15 @@
   <nav class="top-nav" id="top-nav">
     <div class="nav-inner">
       <div class="nav-links">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <a href="#publications" class="nav-link" data-target="publications">Publications</a>
         <a href="#education" class="nav-link" data-target="education">Education</a>
         <a href="#experience" class="nav-link" data-target="experience">Experience</a>
         <a href="#awards" class="nav-link" data-target="awards">Awards</a>
         <a href="#services" class="nav-link" data-target="services">Services</a>
       </div>
-      <div class="theme-switcher">
+      <div class="theme-switcher" role="group" aria-label="Theme switcher">
+        <span class="theme-indicator" aria-hidden="true"></span>
         <button class="theme-btn" data-theme="light" title="Light Mode" aria-label="Switch to light mode">
           <i class="fa-solid fa-sun"></i>
         </button>
@@ -98,7 +100,8 @@
     <section id="publications">
       <div class="section-title publications-heading">
         <h2>Publications</h2>
-        <div class="publication-filters" role="group" aria-label="Publication filter">
+        <div class="publication-filters" role="group" aria-label="Publication filter" data-active="selected">
+          <span class="publication-filter-indicator" aria-hidden="true"></span>
           <button type="button" class="publication-filter" data-filter="selected" aria-pressed="true">Selected</button>
           <button type="button" class="publication-filter" data-filter="full" aria-pressed="false">Full List</button>
         </div>
