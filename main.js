@@ -1,8 +1,46 @@
-const NAV_SECTION_IDS = ['publications', 'education', 'experience', 'awards', 'services'];
+const NAV_SECTION_IDS = Object.keys(SECTION_ICONS);
 
 /* ============================================
  * Data Rendering
  * ============================================ */
+
+function renderSocialLinks() {
+  const container = document.getElementById('social-links-container');
+  if (!container) return;
+
+  container.innerHTML = socialLinks.map(link => `
+    <a href="${link.url}" class="link-btn">
+      <svg class="social-icon" viewBox="${link.viewBox}" aria-hidden="true">
+        <path d="${link.path}"/>
+      </svg>
+      ${link.label}
+    </a>
+  `).join('');
+}
+
+function createIconEl(iconClass, extraClass) {
+  const icon = document.createElement('i');
+  icon.className = `${iconClass} ${extraClass}`;
+  icon.setAttribute('aria-hidden', 'true');
+  return icon;
+}
+
+function renderSectionIcons() {
+  document.querySelectorAll('.nav-link[data-target]').forEach(link => {
+    const iconClass = SECTION_ICONS[link.dataset.target];
+    if (iconClass) {
+      link.prepend(createIconEl(iconClass, 'nav-link-icon'));
+    }
+  });
+
+  NAV_SECTION_IDS.forEach(id => {
+    const iconClass = SECTION_ICONS[id];
+    const heading = document.querySelector(`#${id} h2`);
+    if (iconClass && heading) {
+      heading.prepend(createIconEl(iconClass, 'section-icon'));
+    }
+  });
+}
 
 function renderPublications() {
   const container = document.getElementById('publications-container');
@@ -201,7 +239,9 @@ function initTheme() {
 
 function initNavigation() {
   const topNav = document.getElementById('top-nav');
+  const navInner = topNav?.querySelector('.nav-inner');
   const navLinks = document.querySelector('.nav-links');
+  const themeSwitcher = topNav?.querySelector('.theme-switcher');
   const indicator = navLinks?.querySelector('.nav-indicator');
   const links = Array.from(document.querySelectorAll('.nav-link'));
   const linkById = new Map(links.map(link => [link.dataset.target, link]));
@@ -363,17 +403,43 @@ function initNavigation() {
     }
   }
 
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(syncIndicatorLayout).observe(navLinks);
-  } else {
-    window.addEventListener('resize', syncIndicatorLayout, { passive: true });
+  function measureExpandedNavWidth() {
+    const wasCompact = topNav.classList.contains('is-compact');
+    if (wasCompact) {
+      topNav.classList.remove('is-compact');
+    }
+    const borderX = navLinks.offsetWidth - navLinks.clientWidth;
+    const width = navLinks.scrollWidth + borderX;
+    if (wasCompact) {
+      topNav.classList.add('is-compact');
+    }
+    return width;
   }
 
-  document.fonts?.ready.then(syncIndicatorLayout);
+  function syncResponsiveNav() {
+    if (topNav && navInner && themeSwitcher) {
+      const innerStyle = getComputedStyle(navInner);
+      const paddingX = parseFloat(innerStyle.paddingLeft) + parseFloat(innerStyle.paddingRight);
+      const gap = parseFloat(innerStyle.columnGap || innerStyle.gap) || 16;
+      const availableWidth = navInner.clientWidth - paddingX - themeSwitcher.offsetWidth - gap;
+      const expandedWidth = measureExpandedNavWidth();
+      topNav.classList.toggle('is-compact', expandedWidth > availableWidth);
+    }
+    syncIndicatorLayout();
+  }
+
+  if ('ResizeObserver' in window && navInner) {
+    new ResizeObserver(syncResponsiveNav).observe(navInner);
+  } else {
+    window.addEventListener('resize', syncResponsiveNav, { passive: true });
+  }
+
+  document.fonts?.ready.then(syncResponsiveNav);
 
   const hashId = window.location.hash.slice(1);
   const initialId = linkById.has(hashId) ? hashId : getCurrentSectionId();
   syncScrolledState();
+  syncResponsiveNav();
   setActiveSection(initialId, false);
 }
 
@@ -382,6 +448,8 @@ function initNavigation() {
  * ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  renderSocialLinks();
+  renderSectionIcons();
   renderPublications();
   renderEducation();
   renderExperience();

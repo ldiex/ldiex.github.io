@@ -146,6 +146,13 @@ section {
   border-bottom: 1px solid var(--border-color);
 }
 
+.section-icon {
+  color: var(--accent-color);
+  font-size: 0.84em;
+  margin-right: 10px;
+  vertical-align: 0.03em;
+}
+
 .subsection {
   margin-bottom: 20px;
 }

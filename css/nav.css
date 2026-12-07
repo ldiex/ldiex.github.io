@@ -93,8 +93,10 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 32px;
-  padding: 0 14px;
+  padding: 0 13px;
   font-size: 14.5px;
   font-weight: 600;
   color: var(--text-secondary);
@@ -105,6 +107,33 @@
   transition:
     scale var(--press-duration) var(--press-easing),
     color var(--motion-release) ease;
+}
+
+.nav-link-icon {
+  font-size: 13px;
+  line-height: 1;
+  color: var(--accent-color);
+  opacity: 0.78;
+  flex-shrink: 0;
+  transition: opacity var(--motion-release) ease, color var(--motion-release) ease;
+}
+
+.nav-link:hover .nav-link-icon,
+.nav-link.active .nav-link-icon {
+  opacity: 1;
+}
+
+.top-nav.is-compact .nav-link {
+  width: 34px;
+  padding: 0;
+}
+
+.top-nav.is-compact .nav-link-label {
+  display: none;
+}
+
+.top-nav.is-compact .nav-link-icon {
+  font-size: 14px;
 }
 
 .nav-link:active {
