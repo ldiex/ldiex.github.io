@@ -70,7 +70,7 @@ const publications = [
       { name: 'Kun Gai', url: 'https://scholar.google.com/citations?user=PXO4ygEAAAAJ&hl=zh-CN' },
       { name: 'Wenhan Luo', url: 'https://whluo.github.io/' }
     ],
-    venue: 'arXiv Preprint, 2026',
+    venue: 'ICLR 2027',
     links: [
       { type: 'arxiv', url: 'https://arxiv.org/abs/2606.27771', icon: 'fa-solid fa-file-lines', text: 'Paper' }
     ],
