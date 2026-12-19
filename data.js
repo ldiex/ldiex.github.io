@@ -336,7 +336,11 @@ const services = [
     detail: '<em>Introduction to Computer Sciences</em>, 25 Spring, UCAS'
   },
   {
-    role: 'Reviewer',
+    role: 'Conference Reviewer',
     detail: 'CVPR 2026; ECCV 2026; ICLR 2026, 2027'
+  },
+  {
+    role: 'Journal Reviewer',
+    detail: 'IEEE TVCG; IEEE TIP'
   }
 ];
